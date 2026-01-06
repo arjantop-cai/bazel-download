@@ -1,0 +1,11 @@
+module(name = "download_test")
+
+# Extension to test download behavior
+download_test = use_extension("//:download.bzl", "download_test_ext")
+
+# Toggle USE_NESTED_PATH in download.bzl to reproduce the bug:
+# 1. Build with USE_NESTED_PATH = False
+# 2. Change to USE_NESTED_PATH = True and build again
+# 3. Observe the symlink cycle or missing file
+
+use_repo(download_test, "test_download")

@@ -1,0 +1,13 @@
+load(":apko_like.bzl", "apko_like")
+
+# Simple test
+filegroup(
+    name = "test",
+    srcs = ["@test_download//:downloaded"],
+)
+
+# Mimics apko_image behavior - creates symlinks to external repo files
+apko_like(
+    name = "image",
+    keyring = "@test_download//:downloaded",
+)
